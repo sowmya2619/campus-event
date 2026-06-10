@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Campus EventHub</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <nav>
+        <strong>Campus EventHub</strong>
+        <div class="nav-actions">
+          <button class="nav-button active" type="button" data-view="homeView">Events</button>
+          <button class="nav-button" type="button" data-view="studentView">Student Registration</button>
+          <button class="nav-button" type="button" data-view="organizerView">Organizer</button>
+          <button id="seedDataBtn" class="ghost-button" type="button">Reset Demo</button>
+        </div>
+      </nav>
+
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Infosys Springboard Internship 6.0 | B4-5</p>
+          <h1>College event management for students and organizers.</h1>
+          <p>
+            A campus-themed inter-college platform for event discovery,
+            student registration, organizer publishing, and participation
+            tracking.
+          </p>
+          <div class="hero-actions">
+            <button type="button" data-view="studentView">Register Student</button>
+            <button class="light-button" type="button" data-view="organizerView">Open Organizer</button>
+          </div>
+        </div>
+        <aside class="profile-panel">
+          <span>Built by</span>
+          <strong>Balla Sowmya Sushma</strong>
+          <p>Computer Science Engineering | HTML | CSS | JavaScript | Git</p>
+        </aside>
+      </section>
+    </header>
+
+    <main>
+      <section class="stats-grid" aria-label="Platform summary">
+        <article>
+          <span>Total Events</span>
+          <strong id="totalEvents">0</strong>
+        </article>
+        <article>
+          <span>Registrations</span>
+          <strong id="totalRegistrations">0</strong>
+        </article>
+        <article>
+          <span>Colleges</span>
+          <strong id="totalColleges">0</strong>
+        </article>
+        <article>
+          <span>Upcoming</span>
+          <strong id="upcomingEvents">0</strong>
+        </article>
+      </section>
+
+      <section id="homeView" class="app-view active">
+        <section class="toolbar" aria-label="Event filters">
+          <div class="search-box">
+            <label for="searchInput">Search Events</label>
+            <input id="searchInput" type="search" placeholder="Search by title, college, or skill">
+          </div>
+          <div>
+            <label for="categoryFilter">Category</label>
+            <select id="categoryFilter">
+              <option value="All">All</option>
+              <option value="Technical">Technical</option>
+              <option value="Cultural">Cultural</option>
+              <option value="Sports">Sports</option>
+              <option value="Workshop">Workshop</option>
+              <option value="Hackathon">Hackathon</option>
+            </select>
+          </div>
+          <div>
+            <label for="modeFilter">Mode</label>
+            <select id="modeFilter">
+              <option value="All">All</option>
+              <option value="Offline">Offline</option>
+              <option value="Online">Online</option>
+              <option value="Hybrid">Hybrid</option>
+            </select>
+          </div>
+        </section>
+
+        <div class="section-title">
+          <h2>Explore Campus Events</h2>
+          <span>Student discovery module</span>
+        </div>
+        <div id="eventGrid" class="event-grid"></div>
+      </section>
+
+      <section id="studentView" class="app-view">
+        <button class="back-button" type="button" data-view="homeView">Back to Events</button>
+        <section class="module-page student-module">
+          <div class="module-copy">
+            <p class="eyebrow">Student module</p>
+            <h2>Register for an inter-college event.</h2>
+            <p>
+              Students can select an event, enter participation details, and
+              submit registration. The registration is immediately reflected in
+              dashboard counts and organizer records.
+            </p>
+          </div>
+          <div class="panel">
+            <div class="section-title">
+              <h2>Student Registration</h2>
+              <span>Event enrollment</span>
+            </div>
+            <form id="registrationForm">
+              <label for="studentName">Student Name</label>
+              <input id="studentName" name="studentName" placeholder="Enter student name" required>
+
+              <label for="studentCollege">College</label>
+              <input id="studentCollege" name="studentCollege" placeholder="Enter college name" required>
+
+              <label for="studentEmail">Email</label>
+              <input id="studentEmail" name="studentEmail" type="email" placeholder="student@example.com" required>
+
+              <label for="eventSelect">Select Event</label>
+              <select id="eventSelect" name="eventId" required></select>
+
+              <button type="submit">Complete Registration</button>
+            </form>
+          </div>
+        </section>
+      </section>
+
+      <section id="organizerView" class="app-view">
+        <button class="back-button" type="button" data-view="homeView">Back to Events</button>
+        <section class="module-page organizer-module">
+          <div class="module-copy">
+            <p class="eyebrow">Organizer module</p>
+            <h2>Publish events and track participation.</h2>
+            <p>
+              Organizers can add new events with category, mode, date, venue,
+              skills, and capacity. Recent student registrations are shown in
+              a tracking table for event coordination.
+            </p>
+          </div>
+
+          <div class="organizer-layout">
+            <section class="panel">
+              <div class="section-title">
+                <h2>Create Event</h2>
+                <span>Organizer controls</span>
+              </div>
+              <form id="eventForm" class="event-form">
+                <input name="title" placeholder="Event title" required>
+                <input name="college" placeholder="Host college" required>
+                <select name="category" required>
+                  <option value="Technical">Technical</option>
+                  <option value="Cultural">Cultural</option>
+                  <option value="Sports">Sports</option>
+                  <option value="Workshop">Workshop</option>
+                  <option value="Hackathon">Hackathon</option>
+                </select>
+                <select name="mode" required>
+                  <option value="Offline">Offline</option>
+                  <option value="Online">Online</option>
+                  <option value="Hybrid">Hybrid</option>
+                </select>
+                <input name="date" type="date" required>
+                <input name="venue" placeholder="Venue / platform" required>
+                <input name="capacity" type="number" min="1" placeholder="Capacity" required>
+                <input name="skills" placeholder="Skills: Java, Python, UI, DSA" required>
+                <textarea name="description" rows="4" placeholder="Short event description" required></textarea>
+                <button type="submit">Publish Event</button>
+              </form>
+            </section>
+
+            <section class="panel">
+              <div class="section-title">
+                <h2>Recent Registrations</h2>
+                <span>Participation records</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Student</th>
+                      <th>College</th>
+                      <th>Event</th>
+                      <th>Email</th>
+                    </tr>
+                  </thead>
+                  <tbody id="registrationRows"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
